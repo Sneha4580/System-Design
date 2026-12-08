@@ -7,42 +7,51 @@
 #include "MenuItem.h"
 using namespace std;
 
-class Restaurant{
-    private:
+class Restaurant {
+private:
     static int nextRestaurantId;
     int restaurantId;
     string name;
     string location;
     vector<MenuItem> menu;
 
-    public:
-    Restaurant(string name, string location, int nextRestaurantId){
+public:
+    Restaurant(const string& name, const string& location) {
         this->name = name;
         this->location = location;
-        this->nextRestaurantId = ++nextRestaurantId;
+        this->restaurantId = ++nextRestaurantId;
     }
 
-    string getName() const{
+    ~Restaurant() {
+        cout << "Destroying Restaurant: " << name << ", and clearing its menu." << endl;
+        menu.clear();
+    }
+
+    string getName() const {
         return name;
     }
 
-    void setName(const string &n){
+    void setName(const string &n) {
         name = n;
     }
 
-    string getLocation() const{
+    string getLocation() const {
         return location;
     }
 
-    void setLocation(const string &loc){
-        loction = loc;
+    void setLocation(const string &loc) {
+        location = loc;
     }
 
-    const vector<MenuItem> getMenu() const{
+    void addMenuItem(const MenuItem &item) {
+        menu.push_back(item);
+    }
+
+    const vector<MenuItem>& getMenu() const {
         return menu;
     }
 };
 
-int restaurantId::nextRestaurantId = 0;
+int Restaurant::nextRestaurantId = 0;
 
 #endif
